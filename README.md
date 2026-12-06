@@ -4,6 +4,24 @@ A Windows desktop app that lists the **apps** and **games** installed on your PC
 
 Built with Electron, React 19, TypeScript, Tailwind CSS v4 and Motion.
 
+**[Download the latest release](https://github.com/sabbirrifat/internet-blocker/releases/latest)** for Windows 10/11 (64-bit)
+
+![Internet Blocker's Games library, with a blocked game marked Offline](docs/screenshots/games.jpg)
+
+| Every installed app with its online status | Blocking a game with one click |
+| --- | --- |
+| ![The Apps library](docs/screenshots/apps.jpg) | ![A game's details page right after blocking it](docs/screenshots/block.jpg) |
+
+<sub>Screenshots use the app's built-in demo data.</sub>
+
+## Download
+
+1. Open the [latest release](https://github.com/sabbirrifat/internet-blocker/releases/latest) and download `InternetBlocker-Setup-<version>.exe`.
+2. Run the installer. It isn't code-signed yet, so Windows SmartScreen may warn you: click **More info**, then **Run anyway**.
+3. Start **Internet Blocker** from the Start menu or the desktop shortcut and approve the administrator prompt. Only administrators can change firewall rules.
+
+Uninstalling the app removes every firewall rule it created. Older versions and release notes are on the [Releases page](https://github.com/sabbirrifat/internet-blocker/releases).
+
 ## How it works
 
 - Blocking creates **Windows Defender Firewall** rules: one outbound and one inbound *Block* rule for each program file, all in the rule group `Internet Blocker`. The rules work in the kernel, need no driver and stay in place after a reboot, even when the app isn't running.
