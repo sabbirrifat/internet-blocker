@@ -243,7 +243,7 @@ export function createMockApi(): InternetBlockerApi {
     },
     system: {
       async info() {
-        return { isAdmin: !new URLSearchParams(location.search).has('limited'), isPackaged: false, appVersion: '1.0.0', windowsBuild: 22631, mica: false }
+        return { isAdmin: !new URLSearchParams(location.search).has('limited'), isPackaged: false, appVersion: '1.0.0', windowsBuild: 22631 }
       },
       async relaunchAsAdmin() {},
       async openFirewall() {},

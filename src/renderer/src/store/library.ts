@@ -61,7 +61,6 @@ export const useLibrary = create<LibraryState>((set, get) => ({
     try {
       const [system, settings] = await Promise.all([api.system.info(), api.system.getSettings()])
       set({ system, settings })
-      if (system.mica) document.documentElement.classList.add('mica')
       const snapshot = await api.library.get()
       set({ snapshot, status: 'ready', progress: null })
     } catch (e) {

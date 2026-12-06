@@ -16,15 +16,13 @@ protocol.registerSchemesAsPrivileged([
 ])
 
 const windowsBuild = Number(release().split('.')[2] ?? 0)
-const micaSupported = windowsBuild >= 22621
 
 function systemInfo(): SystemInfo {
   return {
     isAdmin: isElevated(),
     isPackaged: app.isPackaged,
     appVersion: app.getVersion(),
-    windowsBuild,
-    mica: micaSupported
+    windowsBuild
   }
 }
 
@@ -69,8 +67,9 @@ function createWindow(): BrowserWindow {
     show: false,
     title: 'Internet Blocker',
     icon: join(resourcesDir(), 'icon.png'),
-    backgroundColor: micaSupported ? '#00000000' : '#0b0d12',
-    backgroundMaterial: micaSupported ? 'mica' : undefined,
+    // Solid background on every Windows version: a translucent material (Mica)
+    // lets the wallpaper tint through and washes out the theme's colours.
+    backgroundColor: '#0b0d12',
     titleBarStyle: 'hidden',
     titleBarOverlay: { color: '#00000000', symbolColor: '#c9cdd8', height: 44 },
     webPreferences: {

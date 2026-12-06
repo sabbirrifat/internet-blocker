@@ -1,7 +1,7 @@
 {
   "name": "internet-blocker",
   "productName": "Internet Blocker",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Block or allow internet access for any app or game on your Windows PC.",
   "main": "./out/main/index.js",
   "author": "Internet Blocker",

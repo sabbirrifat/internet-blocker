@@ -118,11 +118,6 @@
     user-select: none;
   }
 
-  /* Windows 11: let the Mica material show through a dark tint. */
-  html.mica body {
-    background: rgb(8 9 13 / 0.8);
-  }
-
   button {
     cursor: pointer;
   }

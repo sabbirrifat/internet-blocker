@@ -124,7 +124,6 @@ export interface SystemInfo {
   isPackaged: boolean
   appVersion: string
   windowsBuild: number
-  mica: boolean
 }
 
 export interface Settings {
