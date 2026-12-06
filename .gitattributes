@@ -1,0 +1,4 @@
+# Normalise line endings in the repository; Git picks the right ones on checkout.
+* text=auto
+*.png binary
+*.ico binary

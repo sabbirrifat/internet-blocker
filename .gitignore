@@ -1,0 +1,19 @@
+node_modules/
+out/
+dist/
+release/
+*.log
+.DS_Store
+.vite/
+coverage/
+
+# Local tool and editor settings
+.claude/
+.vscode/
+.idea/
+
+# Never commit secrets
+.env
+.env.*
+*.pem
+*.pfx

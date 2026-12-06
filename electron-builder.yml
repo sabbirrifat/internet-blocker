@@ -1,0 +1,35 @@
+appId: com.internetblocker.app
+productName: Internet Blocker
+directories:
+  buildResources: build
+  output: release/${version}
+files:
+  - out/**
+  - package.json
+  - '!**/*.map'
+extraResources:
+  - from: resources/scripts
+    to: scripts
+  - from: resources/icon.png
+    to: icon.png
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: resources/icon.png
+  executableName: InternetBlocker
+  # Firewall rules can only be changed by an administrator, so the app always
+  # starts elevated (one UAC prompt per launch).
+  requestedExecutionLevel: requireAdministrator
+nsis:
+  oneClick: false
+  perMachine: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  shortcutName: Internet Blocker
+  artifactName: ${productName}-Setup-${version}.${ext}
+  include: build/installer.nsh
+npmRebuild: false
+# Package the Electron build that `npm install` already downloaded.
+electronDist: node_modules/electron/dist
